@@ -1,0 +1,25 @@
+﻿CREATE TABLE [org].[AppointmentPayments] (
+    [Id]                    INT            IDENTITY (1, 1) NOT NULL,
+    [AppointmentId]         INT            NULL,
+    [PaymentToken]          NVARCHAR (MAX) NOT NULL,
+    [BookingAmount]         DECIMAL (18)   NOT NULL,
+    [Email]                 NVARCHAR (MAX) NULL,
+    [PaymentMode]           NVARCHAR (MAX) NOT NULL,
+    [CustomerId]            VARCHAR (50)   NULL,
+    [OrganizationId]        INT            NOT NULL,
+    [ClientId]              INT            NOT NULL,
+    [CreatedBy]             INT            NOT NULL,
+    [CreatedOn]             DATETIME2 (7)  NOT NULL,
+    [CreatedIpAddress]      NVARCHAR (MAX) NULL,
+    [LastModifiedBy]        INT            NULL,
+    [LastModifiedOn]        DATETIME2 (7)  NULL,
+    [LastModifiedIpAddress] NVARCHAR (MAX) NULL,
+    [IsActive]              BIT            NOT NULL,
+    [IsDeleted]             BIT            NOT NULL,
+    [DeletedBy]             INT            NULL,
+    [DeletedOn]             DATETIME2 (7)  NULL,
+    [DeletedIpAddress]      NVARCHAR (MAX) NULL,
+    CONSTRAINT [PK_AppointmentPayments] PRIMARY KEY CLUSTERED ([Id] ASC),
+    CONSTRAINT [FK_AppointmentPayments_ClientId] FOREIGN KEY ([ClientId]) REFERENCES [pat].[ClientInfo] ([ClientId])
+);
+

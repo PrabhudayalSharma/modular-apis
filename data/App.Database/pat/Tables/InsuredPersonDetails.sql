@@ -1,0 +1,36 @@
+﻿CREATE TABLE [pat].[InsuredPersonDetails] (
+    [InsuredPersonId]                    INT            IDENTITY (1, 1) NOT NULL,
+    [ClientId]                           INT            NOT NULL,
+    [InsuredPersonFirstName]             NVARCHAR (MAX) NULL,
+    [InsuredPersonLastName]              NVARCHAR (MAX) NULL,
+    [InsuredPersonMiddleName]            NVARCHAR (MAX) NULL,
+    [InsuredPersonGenderId]              INT            NULL,
+    [InsuredPersonBirthDate]             DATETIME2 (7)  NULL,
+    [InsuredPersonPhone]                 NVARCHAR (MAX) NOT NULL,
+    [RelationshipId]                     INT            NULL,
+    [InsuredPersonAddress]               NVARCHAR (MAX) NOT NULL,
+    [InsuredPersonApartmentOrUnit]       NVARCHAR (MAX) NOT NULL,
+    [CountryId]                          INT            NULL,
+    [StateId]                            INT            NULL,
+    [ZipCode]                            NVARCHAR (MAX) NOT NULL,
+    [CreatedBy]                          INT            CONSTRAINT [df_pat_InsuredPersonDetails_CreatedBy] DEFAULT ((0)) NOT NULL,
+    [CreatedOn]                          DATETIME2 (7)  CONSTRAINT [df_pat_InsuredPersonDetails_CreatedOn] DEFAULT (getutcdate()) NOT NULL,
+    [CreatedIpAddress]                   NVARCHAR (MAX) NULL,
+    [LastModifiedBy]                     INT            NULL,
+    [LastModifiedOn]                     DATETIME2 (7)  NULL,
+    [LastModifiedIpAddress]              NVARCHAR (MAX) NULL,
+    [IsActive]                           BIT            CONSTRAINT [df_pat_InsuredPersonDetails_IsActive] DEFAULT ((1)) NOT NULL,
+    [IsDeleted]                          BIT            CONSTRAINT [df_pat_InsuredPersonDetails_IsDeleted] DEFAULT ((0)) NOT NULL,
+    [DeletedBy]                          INT            NULL,
+    [DeletedOn]                          DATETIME2 (7)  NULL,
+    [DeletedIpAddress]                   NVARCHAR (MAX) NULL,
+    [CityName]                           NVARCHAR (MAX) NOT NULL,
+    [SuffixId]                           INT            NULL,
+    [ClientInsuranceAndSubscriberInfoId] INT            DEFAULT ((0)) NOT NULL,
+    [VersionId]                          INT            NULL,
+    [Guid]                               NVARCHAR (100) NULL,
+    CONSTRAINT [PK_InsuredPersonDetails] PRIMARY KEY CLUSTERED ([InsuredPersonId] ASC)
+);
+
+
+

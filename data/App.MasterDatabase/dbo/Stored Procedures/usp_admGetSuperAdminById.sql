@@ -1,0 +1,40 @@
+﻿CREATE PROCEDURE [dbo].[usp_admGetSuperAdminById]
+    @SuperAdminLoginId INT
+AS    
+BEGIN
+	SET NOCOUNT ON;
+	SELECT	[SuperAdminLoginId]
+			, [FirstName]
+			, [MiddleName]
+			, [LastName]
+			, [dbo].[udf_DecryptText]([guid], [UserName]) AS [UserName]
+			, [dbo].[udf_DecryptText]([guid], [password]) AS [Password]
+			, [RoleId]
+			, [PhoneNumber]
+			, [Email]
+			, [IsBlock]
+			, [BlockDateTime]
+			, [CreatedBy]
+			, [CreatedOn]
+			, [CreatedIpAddress]
+			, [LastModifiedBy]
+			, [LastModifiedOn]
+			, [LastModifiedIpAddress]
+			, [IsActive]
+			, [IsDeleted]
+			, [DeletedBy]
+			, [DeletedOn]
+			, [DeletedIpAddress]
+			, [IsAuditLogsAccess]
+			, [IsDatabaseAccess]
+			, [IsFaqListAccess]
+			, [IsLoginLogsAccess]
+			, [IsOrganizationAccess]
+			, [IsOrganizationRequestAccess]
+			, [IsSupportAccess]
+			, [IsUsersAccess]
+			, [IsConfigurationsAccess]
+     FROM	[dbo].[SuperAdmin]
+     WHERE	[SuperAdminLoginId] = @SuperAdminLoginId  
+			AND [IsDeleted] = 0
+END;

@@ -1,0 +1,604 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>App.Database</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{9462d021-7c9f-4f38-849e-ddac899c4597}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql160DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>App.Database</RootNamespace>
+    <AssemblyName>App.Database</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="app\" />
+    <Folder Include="app\Tables\" />
+    <Folder Include="app\Stored Procedures\" />
+    <Folder Include="Security\" />
+    <Folder Include="dbo\" />
+    <Folder Include="dbo\Tables\" />
+    <Folder Include="dbo\Functions\" />
+    <Folder Include="dbo\Stored Procedures\" />
+    <Folder Include="spt\" />
+    <Folder Include="spt\Tables\" />
+    <Folder Include="prog\" />
+    <Folder Include="prog\Tables\" />
+    <Folder Include="pay\" />
+    <Folder Include="pay\Tables\" />
+    <Folder Include="pat\" />
+    <Folder Include="pat\Tables\" />
+    <Folder Include="org\" />
+    <Folder Include="org\Tables\" />
+    <Folder Include="mst\" />
+    <Folder Include="mst\Tables\" />
+    <Folder Include="cms\" />
+    <Folder Include="cms\Tables\" />
+    <Folder Include="clm\" />
+    <Folder Include="clm\Tables\" />
+    <Folder Include="dbo\Views\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="dbo\Functions\udf_EncryptText.sql" />
+    <Build Include="dbo\Functions\udf_DecryptText.sql" />
+    <Build Include="dbo\Functions\SplitString.sql" />
+    <Build Include="dbo\Stored Procedures\usr_GetUserDetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetMenuPermissionList.sql" />
+    <Build Include="dbo\Stored Procedures\usr_ResetPasswordUsingForgotToken.sql" />
+    <Build Include="dbo\Stored Procedures\usr_GetUserByForgotToken.sql" />
+    <Build Include="dbo\Stored Procedures\usr_GenerateOtpToken.sql" />
+    <Build Include="dbo\Stored Procedures\usr_GenerateForgotToken.sql" />
+    <Build Include="dbo\Tables\MessageRecepient.sql" />
+    <Build Include="dbo\Tables\MessageDocuments.sql" />
+    <Build Include="dbo\Tables\Message.sql" />
+    <Build Include="dbo\Tables\ErrorLogs.sql" />
+    <Build Include="dbo\Tables\ERAResponse.sql" />
+    <Build Include="dbo\Tables\__EFMigrationsHistory.sql" />
+    <Build Include="spt\Tables\SupportTicketDocument.sql" />
+    <Build Include="spt\Tables\SupportTicketContactPersonDetails.sql" />
+    <Build Include="spt\Tables\SupportTicketComments.sql" />
+    <Build Include="spt\Tables\SupportTicketCommentDocument.sql" />
+    <Build Include="spt\Tables\SupportTicketActivity.sql" />
+    <Build Include="spt\Tables\SupportTicket.sql" />
+    <Build Include="prog\Tables\MasterDiagnosisPlan.sql" />
+    <Build Include="prog\Tables\MasterDiagnosisDisease.sql" />
+    <Build Include="prog\Tables\TreatmentPlan.sql" />
+    <Build Include="prog\Tables\TreatmentGoal.sql" />
+    <Build Include="prog\Tables\TreatmentFocus.sql" />
+    <Build Include="prog\Tables\TherapyProgressNotes.sql" />
+    <Build Include="prog\Tables\TherapyIntakeNotes.sql" />
+    <Build Include="prog\Tables\TelephoneEncounterNote.sql" />
+    <Build Include="prog\Tables\SuicidePreventionSection.sql" />
+    <Build Include="prog\Tables\SuicidePreventionFields.sql" />
+    <Build Include="prog\Tables\SuicideAndPrevention.sql" />
+    <Build Include="prog\Tables\ReviewOfSystemsSection.sql" />
+    <Build Include="prog\Tables\ReviewOfSystemsFields.sql" />
+    <Build Include="prog\Tables\ReviewOfSystems.sql" />
+    <Build Include="prog\Tables\Psychotherapy.sql" />
+    <Build Include="prog\Tables\PsychiatricProgressNote.sql" />
+    <Build Include="prog\Tables\PsychiatricEvaluationTable.sql" />
+    <Build Include="prog\Tables\ProgressNoteMedication.sql" />
+    <Build Include="prog\Tables\ProgressNoteDiagnosis.sql" />
+    <Build Include="prog\Tables\ProgressNoteAllergy.sql" />
+    <Build Include="prog\Tables\ProgressNoteAddendum.sql" />
+    <Build Include="prog\Tables\MiscellaneousNote.sql" />
+    <Build Include="prog\Tables\MentalType.sql" />
+    <Build Include="prog\Tables\MentalStatusExamination.sql" />
+    <Build Include="prog\Tables\MentalExamination.sql" />
+    <Build Include="prog\Tables\LateCancellation.sql" />
+    <Build Include="prog\Tables\Labs.sql" />
+    <Build Include="prog\Tables\Interventions.sql" />
+    <Build Include="prog\Tables\InterventionFields.sql" />
+    <Build Include="prog\Tables\HistoryOfPresentIllness.sql" />
+    <Build Include="prog\Tables\FormSections.sql" />
+    <Build Include="prog\Tables\FieldSetup.sql" />
+    <Build Include="prog\Tables\ExaminationType.sql" />
+    <Build Include="prog\Tables\DischargeNote.sql" />
+    <Build Include="prog\Tables\Assessment.sql" />
+    <Build Include="prog\Tables\MasterTerminationReason.sql" />
+    <Build Include="prog\Tables\MasterPsychotherapy.sql" />
+    <Build Include="prog\Tables\MasterModality.sql" />
+    <Build Include="prog\Tables\MasterLateCancellationPlan.sql" />
+    <Build Include="prog\Tables\MasterLabsTestType.sql" />
+    <Build Include="prog\Tables\MasterIllnessAndSymptoms.sql" />
+    <Build Include="prog\Tables\MasterDiagnosisStatus.sql" />
+    <Build Include="pay\Tables\PaymentInfo.sql" />
+    <Build Include="pay\Tables\CustomerInfo.sql" />
+    <Build Include="pay\Tables\ChargeInfo.sql" />
+    <Build Include="pay\Tables\CardInfo.sql" />
+    <Build Include="pay\Tables\AddonPaymentInfo.sql" />
+    <Build Include="pat\Tables\TranquilizersOrAntiAnxietyAgents.sql" />
+    <Build Include="pat\Tables\SubstanceAbuseHistory.sql" />
+    <Build Include="pat\Tables\Sedatives.sql" />
+    <Build Include="pat\Tables\ReleaseOfInformationInfo.sql" />
+    <Build Include="pat\Tables\RelationShipHistory.sql" />
+    <Build Include="pat\Tables\PsychiatricHistory.sql" />
+    <Build Include="pat\Tables\PreviousPsychotropicMedicationMaster.sql" />
+    <Build Include="pat\Tables\OtherSubstancesAbuseHistory.sql" />
+    <Build Include="pat\Tables\OtherSocialHistory.sql" />
+    <Build Include="pat\Tables\Others.sql" />
+    <Build Include="pat\Tables\MoodStabilizersOrAnticonvulsants.sql" />
+    <Build Include="pat\Tables\MoodStabilizersAntipsychotics.sql" />
+    <Build Include="pat\Tables\MedicationOrAssistedTreatments.sql" />
+    <Build Include="pat\Tables\MedicalHistory.sql" />
+    <Build Include="pat\Tables\LessCommonAntidepressants.sql" />
+    <Build Include="pat\Tables\HistoryOfAbuse.sql" />
+    <Build Include="pat\Tables\FamilyPsychiatricHistory.sql" />
+    <Build Include="pat\Tables\EducationalWorkHistory.sql" />
+    <Build Include="pat\Tables\DevelopmentalHistory.sql" />
+    <Build Include="pat\Tables\Consents.sql" />
+    <Build Include="pat\Tables\CommonAntidepressants.sql" />
+    <Build Include="pat\Tables\CognitiveEnhancers.sql" />
+    <Build Include="pat\Tables\ADHDOrPsychostimulants.sql" />
+    <Build Include="org\Tables\User.sql" />
+    <Build Include="org\Tables\Roles.sql" />
+    <Build Include="org\Tables\UserPasswordHistory.sql" />
+    <Build Include="org\Tables\ScreeningToolInfo.sql" />
+    <Build Include="org\Tables\AuditLogColumn.sql" />
+    <Build Include="org\Tables\ScreeningToolAnswers.sql" />
+    <Build Include="org\Tables\AuditLogTable.sql" />
+    <Build Include="org\Tables\AuditLogs.sql" />
+    <Build Include="org\Tables\Procedure.sql" />
+    <Build Include="org\Tables\Permissions.sql" />
+    <Build Include="org\Tables\MasterScreeningToolQuestions.sql" />
+    <Build Include="org\Tables\Macro.sql" />
+    <Build Include="org\Tables\CalenderSelectedProviders.sql" />
+    <Build Include="org\Tables\CalendarTrackRecords.sql" />
+    <Build Include="org\Tables\AuditlogInfo.sql" />
+    <Build Include="org\Tables\AppointmentTypeInfo.sql" />
+    <Build Include="mst\Tables\MasterWeekDays.sql" />
+    <Build Include="mst\Tables\MasterSuffix.sql" />
+    <Build Include="mst\Tables\MasterState.sql" />
+    <Build Include="mst\Tables\MasterSpecialitys.sql" />
+    <Build Include="mst\Tables\MasterServices.sql" />
+    <Build Include="mst\Tables\MasterScreenPermission.sql" />
+    <Build Include="mst\Tables\MasterScreeningType.sql" />
+    <Build Include="mst\Tables\MasterRoles.sql" />
+    <Build Include="mst\Tables\MasterRelationship.sql" />
+    <Build Include="mst\Tables\MasterReferalSource.sql" />
+    <Build Include="mst\Tables\MasterRecurringSchedule.sql" />
+    <Build Include="mst\Tables\MasterRace.sql" />
+    <Build Include="mst\Tables\MasterPronouns.sql" />
+    <Build Include="mst\Tables\MasterPrescribeClinician.sql" />
+    <Build Include="mst\Tables\MasterPlaceOfService.sql" />
+    <Build Include="mst\Tables\MasterPayRollgroups.sql" />
+    <Build Include="mst\Tables\MasterPaymentTypes.sql" />
+    <Build Include="mst\Tables\MasterModuleType.sql" />
+    <Build Include="mst\Tables\MasterModifiers.sql" />
+    <Build Include="mst\Tables\MasterMaritalStatus.sql" />
+    <Build Include="mst\Tables\MasterLocations.sql" />
+    <Build Include="mst\Tables\MasterLanguage.sql" />
+    <Build Include="mst\Tables\MasterICDCode.sql" />
+    <Build Include="mst\Tables\MasterGenderExpression.sql" />
+    <Build Include="mst\Tables\MasterGender.sql" />
+    <Build Include="mst\Tables\MasterEthinicity.sql" />
+    <Build Include="mst\Tables\MasterDocumentType.sql" />
+    <Build Include="mst\Tables\MasterDiagnosisCode.sql" />
+    <Build Include="mst\Tables\MasterDegree.sql" />
+    <Build Include="mst\Tables\MasterCountries.sql" />
+    <Build Include="mst\Tables\MasterColors.sql" />
+    <Build Include="mst\Tables\MasterClaimStatus.sql" />
+    <Build Include="mst\Tables\MasterCity.sql" />
+    <Build Include="mst\Tables\MasterCardType.sql" />
+    <Build Include="mst\Tables\MasterAppointmentType.sql" />
+    <Build Include="mst\Tables\MasterAdjustmentGroupCode.sql" />
+    <Build Include="mst\Tables\MasterActionPermission.sql" />
+    <Build Include="cms\Tables\ChatConnectedUser.sql" />
+    <Build Include="cms\Tables\RecordingDetails.sql" />
+    <Build Include="cms\Tables\MeetingDetails.sql" />
+    <Build Include="cms\Tables\AttendeeDetails.sql" />
+    <Build Include="cms\Tables\GroupSessionInvitations.sql" />
+    <Build Include="clm\Tables\EligibilityCheck.sql" />
+    <Build Include="clm\Tables\ClearingHouse.sql" />
+    <Build Include="clm\Tables\ClaimUploadResponse.sql" />
+    <Build Include="clm\Tables\ClaimSubmittedServiceLines.sql" />
+    <Build Include="clm\Tables\ClaimServiceLinePaymentDetails.sql" />
+    <Build Include="clm\Tables\ClaimServiceLine.sql" />
+    <Build Include="clm\Tables\Claims.sql" />
+    <Build Include="clm\Tables\ClaimResponseMessage.sql" />
+    <Build Include="clm\Tables\ClaimResponse.sql" />
+    <Build Include="clm\Tables\ClaimInsuranceInfo.sql" />
+    <Build Include="clm\Tables\Benefits.sql" />
+    <Build Include="clm\Tables\BatchClaims.sql" />
+    <Build Include="clm\Tables\AdjustmentsForClaim.sql" />
+    <Build Include="clm\Tables\SubmittedClaims.sql" />
+    <Build Include="clm\Tables\SubmittedClaimInsuranceInfo.sql" />
+    <Build Include="clm\Tables\PaymentDetails.sql" />
+    <Build Include="clm\Tables\PatientEncounter.sql" />
+    <Build Include="clm\Tables\NotesForClaim.sql" />
+    <Build Include="clm\Tables\InsuranceCompanies.sql" />
+    <Build Include="clm\Tables\ERAClaim.sql" />
+    <Build Include="clm\Tables\ERACharge.sql" />
+    <Build Include="clm\Tables\ERAAdjustments.sql" />
+    <Build Include="Security\spt.sql" />
+    <Build Include="Security\prog.sql" />
+    <Build Include="Security\pay.sql" />
+    <Build Include="Security\pat.sql" />
+    <Build Include="Security\org.sql" />
+    <Build Include="Security\mst.sql" />
+    <Build Include="Security\cms.sql" />
+    <Build Include="Security\clm.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetProcedureDetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetAllMaster.sql" />
+    <Build Include="org\Tables\UpdateHistory.sql" />
+    <Build Include="org\Tables\LoginInfo.sql" />
+    <Build Include="Security\catalystuser.sql" />
+    <Build Include="Security\RoleMemberships.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admPerformAuditLog.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetSupportTicketDetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveUserLoginInfo.sql" />
+    <Build Include="dbo\Stored Procedures\log_SaveErrorLog.sql" />
+    <Build Include="dbo\Functions\udf_IsDayLightSavingTime.sql" />
+    <Build Include="dbo\Functions\udf_GetUtcDateTimeByTimezone.sql" />
+    <Build Include="dbo\Functions\udf_DateTimeWithTimezone.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetMemberList.sql" />
+    <Build Include="mst\Tables\MasterTimeZone.sql" />
+    <Build Include="dbo\Stored Procedures\usp_SaveClientDetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetMemeberDetails.sql" />
+    <Build Include="dbo\Stored Procedures\org_GetAuditLogs.sql" />
+    <Build Include="dbo\Stored Procedures\usp_mstUpdateOrganizationPreference.sql" />
+    <Build Include="dbo\Stored Procedures\usp_MstGetOrganizationPreferences.sql" />
+    <Build Include="org\Tables\SitePreference.sql" />
+    <Build Include="dbo\Stored Procedures\usp_SaveClientDemographicOtherDetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_SaveClientDemographicDetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetClientDemographicInfoById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetClientDemographicInfo.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveAvailability.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetMemberAvailabilityByDateTime.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetMemberAvailabilityByDates.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetMemberAvailability.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetAllMemberAvailability.sql" />
+    <Build Include="dbo\Stored Procedures\org_GetLoginLogs.sql" />
+    <Build Include="pat\Tables\ClientTreatmentDocumentDetails.sql" />
+    <Build Include="pat\Tables\ClientTreatmentDocument.sql" />
+    <Build Include="pat\Tables\ClientMailingAddress.sql" />
+    <Build Include="pat\Tables\ClientInsuranceAndSubscriberInfo.sql" />
+    <Build Include="pat\Tables\ClientInfoLog.sql" />
+    <Build Include="pat\Tables\ClientInfo.sql" />
+    <Build Include="pat\Tables\ClientDocuments.sql" />
+    <Build Include="pat\Tables\ClientCreditCardInfo.sql" />
+    <Build Include="pat\Tables\ClientContactInfo.sql" />
+    <Build Include="pat\Tables\ClientCardInfo.sql" />
+    <Build Include="pat\Tables\ClientAppointments.sql" />
+    <Build Include="pat\Tables\ClientAddressContactInfo.sql" />
+    <Build Include="org\Tables\OrgThirdPartyConfiguration.sql" />
+    <Build Include="org\Tables\OrgMemberUser.sql" />
+    <Build Include="org\Tables\OrgMembersSpeciality.sql" />
+    <Build Include="org\Tables\OrgMembersServices.sql" />
+    <Build Include="org\Tables\OrgMembersDocuments.sql" />
+    <Build Include="org\Tables\OrgMembersDetails.sql" />
+    <Build Include="org\Tables\OrgMemberInfo.sql" />
+    <Build Include="org\Tables\OrgMemberEducationAndCred.sql" />
+    <Build Include="org\Tables\OrgMemberContactInfoLocation.sql" />
+    <Build Include="org\Tables\OrgMemberContactInfo.sql" />
+    <Build Include="org\Tables\OrgMemberAvailability.sql" />
+    <Build Include="org\Tables\OrgFacilitySetupPayToAddress.sql" />
+    <Build Include="org\Tables\OrgFacilitySetupLocations.sql" />
+    <Build Include="org\Tables\OrgFacilitiesSetupInfo.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetSupportTicketList_Org.sql" />
+    <Build Include="pat\Tables\ReferralSource.sql" />
+    <Build Include="pat\Tables\PracticeAssignment.sql" />
+    <Build Include="pat\Tables\InsuredPersonDetails.sql" />
+    <Build Include="pat\Tables\GuardianDetails.sql" />
+    <Build Include="pat\Tables\GuardianDetailLogs.sql" />
+    <Build Include="pat\Tables\EmergencyContactNotification.sql" />
+    <Build Include="pat\Tables\ClientAppointmentHistory.sql" />
+    <Build Include="dbo\Stored Procedures\usp_SaveClientAddressContactDetails.sql" />
+    <Build Include="prog\Tables\ProgressNotesLog.sql" />
+    <Build Include="prog\Tables\ProgressNotes.sql" />
+    <Build Include="pat\Tables\ClientMailingAddressLog.sql" />
+    <Build Include="pat\Tables\ClientContactInfoLog.sql" />
+    <Build Include="pat\Tables\ClientAddressContactInfoLog.sql" />
+    <Build Include="dbo\Tables\Series.sql" />
+    <Build Include="dbo\Stored Procedures\usp_utilGetFormFields.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetClientDocumentInfo.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetClientAddressContactInfoById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveClientAppointment.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveAppointmentType.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetAppointmentTypeList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetAppointmentTypeById.sql" />
+    <Build Include="pat\Tables\ClientInsuranceAndSubscriberInfoLog.sql" />
+    <Build Include="dbo\Stored Procedures\usp_SaveClientInsuranceDetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetClientInsuranceById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveWeekDays.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveTerminationReason.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveSuffix.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveSpecialitys.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveServices.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveScreeningType.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveRelationship.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveReferalSource.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveRecurringSchedule.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveRace.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSavePsychotherapy.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSavePronouns.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSavePrescribeClinician.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSavePayRollgroups.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveModifiers.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveModality.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveMentalStatusExamination.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveMaritalStatus.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveLocations.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveLateCancellationPlan.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveLanguage.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveLabsTestType.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveGenderExpression.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveGender.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveEthinicity.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveDocumentType.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveDiagnosisStatus.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveDiagnosisPlan.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveDiagnosisDisease.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveDiagnosisCode.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveDegree.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveCountries.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveColors.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveClaimStatus.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveCardType.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetWeekDaysList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetWeekDaysById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetTerminationReasonList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetTerminationReasonById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetSuffixList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetSuffixById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetSpecialitysList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetSpecialitysById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetServicesList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetServicesById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetScreeningTypeList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetScreeningTypeById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetReferalSourceList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetReferalSourceById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetRecurringScheduleList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetRecurringScheduleById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetRaceList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetRaceById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetPsychotherapyList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetPsychotherapyById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetPronounsList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetPronounsById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetPrescribeClinicianList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetPrescribeClinicianById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetPayRollgroupsList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetPayRollgroupsById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetModifiersList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetModifiersById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetModalityList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetModalityById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetMentalStatusExaminationList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetMentalStatusExaminationById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetMaritalStatusList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetMaritalStatusById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetLocationsList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetLocationsById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetLateCancellationPlanList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetLateCancellationPlanById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetLanguageList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetLanguageById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetLabsTestTypeList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetLabsTestTypeById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetGenderList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetGenderExpressionList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetGenderExpressionById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetGenderById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetEthinicityList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetEthinicityById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetDocumentTypeList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetDocumentTypeById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetDiagnosisStatusList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetDiagnosisStatusById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetDiagnosisPlanList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetDiagnosisPlanById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetDiagnosisDiseaseList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetDiagnosisDiseaseById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetDiagnosisCodeList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetDiagnosisCodeById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetDegreeList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetDegreeById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetCountriesList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetCountriesById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetColorsList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetColorsById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetClaimStatusList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetClaimStatusById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetCardTypeList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetCardTypeById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_adm_SaveAuditLogFromTableLog.sql" />
+    <Build Include="pat\Tables\RecurringAppointment.sql" />
+    <Build Include="dbo\Stored Procedures\usp_utilGetTableRecordsValues.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveAuditLogJson.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetClientList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_adm_SaveAuditLogFromTable.sql" />
+    <Build Include="org\Tables\ParentScreenChildMapping.sql" />
+    <Build Include="cms\Tables\GroupSessionTokens.sql" />
+    <Build Include="cms\Tables\GroupSessions.sql" />
+    <Build Include="cms\Tables\GroupSessionRecordings.sql" />
+    <Build Include="cms\Tables\ChatRoomUser.sql" />
+    <Build Include="cms\Tables\ChatRoomMessage.sql" />
+    <Build Include="cms\Tables\ChatRoom.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsSaveGroupSessionTokens.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsSaveGroupSessions.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsSaveGroupSessionRecordings.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsSaveGroupSessionInvitations.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsSaveChatRoomMessage.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsSaveChatConnectedUser.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsGetSessionDetailsByInvitationId.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsGetGroupSessionTokensList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsGetGroupSessionTokensById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsGetGroupSessionsList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsGetGroupSessionsById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsGetGroupSessionInvitationsList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsGetGroupSessionInvitationsById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsGetChatConnectedUserList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsGetChatConnectedUserByUserId.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsGetChatConnectedUserById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsGetAppointmentAndSessionDetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetProgressNoteByAppointmentId.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetAllAppointmentToSendReminder.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetAllAppointmentdetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGet24HourPendingAppointments.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admEnableProgressNote.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsGetConnectedUsersForAppointment.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsGetAllActiveUserConnections.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsGetActiveUserConnections.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetClientInfoAndInsuranceInfo.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsCreateMissingClientUserForAppointment.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsGetChatRoomMessages.sql" />
+    <Build Include="dbo\Stored Procedures\usp_CheckDataExist.sql" />
+    <Build Include="dbo\Stored Procedures\usp_cmsGetUsersForInvitation.sql" />
+    <Build Include="dbo\Stored Procedures\usp_orgSaveLoginInfo.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmUpdateClaimStatus.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmInsertERADetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmGetSubmittedClaims.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmGetEligibilityPatientById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmGetClaimResponseMessages.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmGetClaimInsInfoByClaimId.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmGetClaimDetailsSeconderyByPatientId.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmGetClaimDetailsByPatientId.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmGetClaimDetailsByClaimIds.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmGetClaimDetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmGetChargesPayDetailsByServiceId.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmGenerateClaimBatchIdForBatchSubmit.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmDeleteClaimServiceLinesByClaimId.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveRoles.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetRolesList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetRolesById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_adm_SaveClientRequest.sql" />
+    <Build Include="dbo\Stored Procedures\usp_adm_GetClientRequestList.sql" />
+    <Build Include="pat\Tables\ClientRequest.sql" />
+    <Build Include="dbo\Functions\udf_GenerateClientMRN.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetInsuredPersonInfoById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_ecmSaveEducationContentDetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmGetAdjustmentGroupCode.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveFaqDetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetFaqList.sql" />
+    <Build Include="org\Tables\EducationContents.sql" />
+    <Build Include="org\Tables\EducationContentRole.sql" />
+    <Build Include="org\Tables\EducationContentCategory.sql" />
+    <Build Include="dbo\Views\VW_ClientInfo.sql" />
+    <Build Include="Security\Catalystdbuser.sql" />
+    <Build Include="dbo\Stored Procedures\usp_progSaveReviewOfSystemsFields.sql" />
+    <Build Include="dbo\Stored Procedures\usp_progSaveMentalType.sql" />
+    <Build Include="dbo\Stored Procedures\usp_progSaveInterventionFields.sql" />
+    <Build Include="dbo\Stored Procedures\usp_progSaveIllnessAndSymptoms.sql" />
+    <Build Include="dbo\Stored Procedures\usp_progSaveExaminationType.sql" />
+    <Build Include="dbo\Stored Procedures\usp_progGetReviewOfSystemsFieldsList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_progGetReviewOfSystemsFieldsById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_progGetMentalTypeList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_progGetMentalTypeById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_progGetInterventionFieldsList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_progGetInterventionFieldsById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_progGetIllnessAndSymptomsList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_progGetIllnessAndSymptomsById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_progGetExaminationTypeList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_progGetExaminationTypeById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_mstSaveRelationship.sql" />
+    <Build Include="dbo\Stored Procedures\usp_mstSaveICDCode.sql" />
+    <Build Include="dbo\Stored Procedures\usp_mstGetRelationshipList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_mstGetRelationshipById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_mstGetICDCodeList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_mstGetICDCodeById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetClientConsentDetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetClientConsentById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_getAppointmentFilterList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetAllOrgClientDocumentsList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_ecm_GetEducationContentListById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_ecm_GetEducationContentList.sql" />
+    <Build Include="dbo\Views\VW_ClientContactInfo.sql" />
+    <Build Include="dbo\Stored Procedures\usp_UpdateNewVisitFlags.sql" />
+    <Build Include="dbo\Stored Procedures\usp_SaveClientDemographicOtherDetailsbk.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetOneLastAndOneUpcomingAppointments.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetAllAgencyGroupAssignment.sql" />
+    <Build Include="dbo\Stored Procedures\usp_apt_getAppointmentRecords.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetAllPayerInfoDetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admCheckMemberAvailabilityonTime.sql" />
+    <Build Include="dbo\Stored Procedures\GetScreeningToolInfoWithDateFilter.sql" />
+    <Build Include="org\Tables\ProcedureLog.sql" />
+    <Build Include="org\Tables\OrgPatientGroupEnrollment.sql" />
+    <Build Include="org\Tables\OrgGroupAssignment.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetAllOrgGroupEnrollment.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetAllOrgGroupAttendace.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetAllOrgGroupAssignment.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetAllGroupApptEnroll_Attendees.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetAllGroupAppt_Attendees.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveClientAppointmentbk29102024.sql" />
+    <Build Include="dbo\Stored Procedures\pat_GetProvidersForPatient.sql" />
+    <Build Include="org\Tables\OrgGroupRecordAttendance.sql" />
+    <Build Include="org\Tables\OrgGroupAttendanceSetting.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetDropdownList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetAllInboxData.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetSentMessageData.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetMessageDetailById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetFavouriteMessageList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetDeleteMessageList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetAllMessagesOfThread.sql" />
+    <Build Include="dbo\Stored Procedures\usp_ForwardMessages.sql" />
+    <Build Include="dbo\Stored Procedures\usp_ComposeMessage.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetAllGroupList.sql" />
+    <Build Include="dbo\Stored Procedures\OrgMemberContactInfoLocation.sql" />
+    <Build Include="dbo\Stored Procedures\GetInboxAndSentMessageListOfUser.sql" />
+    <Build Include="dbo\Stored Procedures\GetAgencyMemberAvailability.sql" />
+    <Build Include="dbo\Stored Procedures\usp_SaveOrUpdateDischargeNote.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmGetAllClaimServiceLines.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmDeleteClaims.sql" />
+    <Build Include="dbo\Stored Procedures\pat_GetFeesForNewVisit.sql" />
+    <Build Include="dbo\Stored Procedures\pat_CheckProviderAvailability.sql" />
+    <Build Include="org\Tables\OrgFacilitiesSetupInfoRequest.sql" />
+    <Build Include="org\Tables\AppointmentPayments.sql" />
+    <Build Include="mst\Tables\MasterAdjustmentType.sql" />
+    <Build Include="dbo\Functions\udf_clmGetPaymentForPatientLedger.sql" />
+    <Build Include="dbo\Functions\udf_clmGetPatientResponsibility.sql" />
+    <Build Include="dbo\Functions\udf_clmGetChargeAmount.sql" />
+    <Build Include="dbo\Functions\udf_clmGetBalances.sql" />
+    <Build Include="dbo\Functions\udf_clmGetAdjPlusForPatientLedger.sql" />
+    <Build Include="dbo\Functions\udf_clmGetAdjMinusForPatientLedger.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetSentDeletedMessageList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmGetMultipleClaimDetailsByClaimIds.sql" />
+    <Build Include="dbo\Stored Procedures\usp_clmGetClaimDetailsForLedger.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetProgressNoteById.sql" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>App.MasterDatabase</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{b239bead-9312-4b5a-b921-1c4b1c8b4c9b}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql160DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>App.MasterDatabase</RootNamespace>
+    <AssemblyName>App.MasterDatabase</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="dbo\" />
+    <Folder Include="dbo\Tables\" />
+    <Folder Include="dbo\Functions\" />
+    <Folder Include="dbo\Stored Procedures\" />
+    <Folder Include="Security\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="dbo\Tables\SuperAdmin.sql" />
+    <Build Include="dbo\Tables\OrganizationsDetail.sql" />
+    <Build Include="dbo\Tables\Organizations.sql" />
+    <Build Include="dbo\Tables\OrganizationRequest.sql" />
+    <Build Include="dbo\Tables\OrganizationDatabaseDetail.sql" />
+    <Build Include="dbo\Tables\ClinicNotes.sql" />
+    <Build Include="dbo\Tables\AuditLogTable.sql" />
+    <Build Include="dbo\Tables\AuditLogs.sql" />
+    <Build Include="dbo\Tables\AuditLogColumn.sql" />
+    <Build Include="dbo\Tables\__EFMigrationsHistory.sql" />
+    <Build Include="dbo\Functions\udf_EncryptText.sql" />
+    <Build Include="dbo\Functions\udf_DecryptText.sql" />
+    <Build Include="dbo\Stored Procedures\usr_ResetSuperUserPasswordUsingForgotToken.sql" />
+    <Build Include="dbo\Stored Procedures\usr_GetSuperUserDetails.sql" />
+    <Build Include="dbo\Stored Procedures\usr_GetSuperUserByForgotToken.sql" />
+    <Build Include="dbo\Stored Procedures\usr_GenerateOtpTokenForSuperUser.sql" />
+    <Build Include="dbo\Stored Procedures\usr_GenerateForgotTokenForSuperUser.sql" />
+    <Build Include="dbo\Stored Procedures\usp_getdatabasedetailsbyid.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveSuperAdminDetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admsavedabasedetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetSuperAdmindetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetSuperAdminById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetDatabaseDetailsById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetdabasedetails.sql" />
+    <Build Include="dbo\Functions\SplitString.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetDatabaseDetailsbyOrganizationId.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetDatabaseDetailsByBusinessName.sql" />
+    <Build Include="dbo\Tables\ErrorLogs.sql" />
+    <Build Include="dbo\Stored Procedures\log_SaveErrorLog.sql" />
+    <Build Include="dbo\Tables\UpdateHistory.sql" />
+    <Build Include="dbo\Tables\MasterState.sql" />
+    <Build Include="dbo\Tables\MasterCountries.sql" />
+    <Build Include="dbo\Tables\MasterCity.sql" />
+    <Build Include="dbo\Tables\LoginInfo.sql" />
+    <Build Include="Security\catalystuser.sql" />
+    <Build Include="Security\RoleMemberships.sql" />
+    <Build Include="dbo\Stored Procedures\usp_GetOrganizationDetailsById.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveOrganizationRequestDetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveOrganization.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetOrganizationRequestList.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetOrganizationDetails.sql" />
+    <Build Include="Security\org.sql" />
+    <Build Include="Security\catalystuser.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admPerformAuditLog.sql" />
+    <Build Include="dbo\Functions\udf_IsDayLightSavingTime.sql" />
+    <Build Include="dbo\Functions\udf_GetUtcDateTimeByTimezone.sql" />
+    <Build Include="dbo\Functions\udf_DateTimeWithTimezone.sql" />
+    <Build Include="dbo\Tables\MasterTimeZone.sql" />
+    <Build Include="dbo\Tables\SitePreference.sql" />
+    <Build Include="dbo\Stored Procedures\usp_mstUpdateMasterPreference.sql" />
+    <Build Include="dbo\Stored Procedures\usp_MstGetMasterPreferences.sql" />
+    <Build Include="dbo\Stored Procedures\usp_utilGetTableRecordsValues.sql" />
+    <Build Include="dbo\Stored Procedures\usp_utilGetFormFields.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetOrganizationsDetailByBusinessName.sql" />
+    <Build Include="dbo\Stored Procedures\usp_adm_SaveAuditLogFromTable.sql" />
+    <Build Include="dbo\Stored Procedures\adm_GetLoginLogs.sql" />
+    <Build Include="dbo\Stored Procedures\adm_GetAuditLogs.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveSuperAdminLoginInfo.sql" />
+    <Build Include="dbo\Tables\MasterFAQs.sql" />
+    <Build Include="Security\Catalystdbuser.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admSaveFaqDetails.sql" />
+    <Build Include="dbo\Stored Procedures\usp_admGetFaqList.sql" />
+    <Build Include="dbo\Tables\OrganizationsLog.sql" />
+    <Build Include="dbo\Tables\OrganizationsDetailLog.sql" />
+    <Build Include="dbo\Tables\OrganizationRequestLog.sql" />
+    <Build Include="dbo\Tables\OrganizationDatabaseDetailLog.sql" />
+  </ItemGroup>
+</Project>

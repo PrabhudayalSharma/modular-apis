@@ -1,0 +1,37 @@
+﻿CREATE TABLE [clm].[ClaimResponse] (
+    [ClaimResponseId]       INT            IDENTITY (1, 1) NOT NULL,
+    [last_responseid]       INT            NOT NULL,
+    [status]                NVARCHAR (MAX) NOT NULL,
+    [claimmd_id]            NVARCHAR (MAX) NOT NULL,
+    [claimid]               NVARCHAR (MAX) NULL,
+    [remote_claimid]        NVARCHAR (MAX) NULL,
+    [response_time]         DATETIME2 (7)  NOT NULL,
+    [batchid]               NVARCHAR (MAX) NULL,
+    [sender_name]           NVARCHAR (MAX) NOT NULL,
+    [fileid]                NVARCHAR (MAX) NULL,
+    [ins_number]            NVARCHAR (MAX) NOT NULL,
+    [bill_taxid]            NVARCHAR (MAX) NOT NULL,
+    [bill_npi]              NVARCHAR (MAX) NOT NULL,
+    [fdos]                  NVARCHAR (MAX) NOT NULL,
+    [filename]              NVARCHAR (MAX) NOT NULL,
+    [senderid]              NVARCHAR (MAX) NOT NULL,
+    [sender_icn]            NVARCHAR (MAX) NULL,
+    [pcn]                   NVARCHAR (MAX) NULL,
+    [total_charge]          NVARCHAR (MAX) NOT NULL,
+    [payerid]               NVARCHAR (MAX) NOT NULL,
+    [CreatedBy]             INT            CONSTRAINT [df_clm_ClaimResponse_CreatedBy] DEFAULT ((0)) NOT NULL,
+    [CreatedOn]             DATETIME2 (7)  CONSTRAINT [df_clm_ClaimResponse_CreatedOn] DEFAULT (getutcdate()) NOT NULL,
+    [CreatedIpAddress]      NVARCHAR (MAX) NULL,
+    [LastModifiedBy]        INT            NULL,
+    [LastModifiedOn]        DATETIME2 (7)  NULL,
+    [LastModifiedIpAddress] NVARCHAR (MAX) NULL,
+    [IsActive]              BIT            CONSTRAINT [df_clm_ClaimResponse_IsActive] DEFAULT ((1)) NOT NULL,
+    [IsDeleted]             BIT            CONSTRAINT [df_clm_ClaimResponse_IsDeleted] DEFAULT ((0)) NOT NULL,
+    [DeletedBy]             INT            NULL,
+    [DeletedOn]             DATETIME2 (7)  NULL,
+    [DeletedIpAddress]      NVARCHAR (MAX) NULL,
+    CONSTRAINT [PK_ClaimResponse] PRIMARY KEY CLUSTERED ([ClaimResponseId] ASC)
+);
+
+
+

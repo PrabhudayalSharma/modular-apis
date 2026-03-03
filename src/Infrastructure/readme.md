@@ -1,0 +1,1 @@
+Don't add any reference other than App.Core

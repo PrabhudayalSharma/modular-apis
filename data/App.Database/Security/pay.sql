@@ -1,0 +1,2 @@
+﻿CREATE SCHEMA [pay]
+    AUTHORIZATION [dbo];

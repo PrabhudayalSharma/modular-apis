@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+    <style></style>
+
+</head>
+
+<body>
+    <div class="row d-flex">
+        <div class="col-6">
+            <div class="card" style="border-radius: 20px !important; border: 1px solid #1B3664 !important;">
+                <div class="card-header" style="background-color: #1B3664 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; color: #FFF !important; font-size: 17px !important; font-style: normal; font-weight: 900; border-top-left-radius: 10px; border-top-right-radius: 10px;"> Patient Details</div>
+                <div class="card-body"><b>Patient ID:</b> {{patient_id}}<br><b>Name:</b>  {{patient_name}}<br><b>DOB:</b> {{patient_dob}}<br></div>
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="card" style="border-radius: 10px !important; border: 1px solid #1B3664 !important;">
+                <div class="card-header" style="background-color: #1B3664 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; color: #FFF !important; font-size: 17px !important; font-style: normal; font-weight: 900; border-top-left-radius: 10px; border-top-right-radius: 10px;"> Appointment Details</div>
+                <div class="card-body">
+                    <b>Provider:</b> {{provider_name}} <br><b>Start Time:</b> {{appointment_startdatetime}}<br><b>End Time:</b> {{appointment_enddatetime}}
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr style="height:2px;border-width:0;color:gray;background-color:gray"><div _ngcontent-pgh-c198="" class="hmainprint col-12" style="text-align: center;"><b _ngcontent-pgh-c198=""> Psychiatric Progress Note</b></div>
+    {{chiefComplaint}}
+    {{HPI}}
+    {{review-systems}}
+    {{updateHistory}}
+    {{mental-status-view}}
+    {{psychotherapy}}
+    {{modality}}
+    {{goal}}
+    {{focus}}
+    {{Informed Consent}}
+    {{additional_note}}
+    {{next-visit-view }}
+    {{signature }}{{cosignature}}
+</body>
+</html>

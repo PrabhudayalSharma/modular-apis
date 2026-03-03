@@ -1,0 +1,37 @@
+﻿CREATE TABLE [pat].[OtherSocialHistory] (
+    [OtherSocialHistoryId]   INT            IDENTITY (1, 1) NOT NULL,
+    [ClientId]               INT            NOT NULL,
+    [ReligiousPrefrence]     NVARCHAR (MAX) NOT NULL,
+    [LegalProblems]          NVARCHAR (MAX) NOT NULL,
+    [SignificantChange]      NVARCHAR (MAX) NOT NULL,
+    [OtherPatientInformaion] NVARCHAR (MAX) NOT NULL,
+    [CreatedBy]              INT            CONSTRAINT [df_pat_OtherSocialHistory_CreatedBy] DEFAULT ((0)) NOT NULL,
+    [CreatedOn]              DATETIME2 (7)  CONSTRAINT [df_pat_OtherSocialHistory_CreatedOn] DEFAULT (getutcdate()) NOT NULL,
+    [CreatedIpAddress]       NVARCHAR (MAX) NULL,
+    [LastModifiedBy]         INT            NULL,
+    [LastModifiedOn]         DATETIME2 (7)  NULL,
+    [LastModifiedIpAddress]  NVARCHAR (MAX) NULL,
+    [IsActive]               BIT            CONSTRAINT [df_pat_OtherSocialHistory_IsActive] DEFAULT ((1)) NOT NULL,
+    [IsDeleted]              BIT            CONSTRAINT [df_pat_OtherSocialHistory_IsDeleted] DEFAULT ((0)) NOT NULL,
+    [DeletedBy]              INT            NULL,
+    [DeletedOn]              DATETIME2 (7)  NULL,
+    [DeletedIpAddress]       NVARCHAR (MAX) NULL,
+    [AccessToFirearms]       NVARCHAR (MAX) DEFAULT (N'') NOT NULL,
+    [NarrativeSummary]       NVARCHAR (MAX) NULL,
+    [Hobbies]                NVARCHAR (MAX) DEFAULT (N'') NOT NULL,
+    [ProgressNoteId]         INT            NULL,
+    CONSTRAINT [PK_OtherSocialHistory] PRIMARY KEY CLUSTERED ([OtherSocialHistoryId] ASC),
+    CONSTRAINT [FK_OtherSocialHistory_ClientInfo_ClientId] FOREIGN KEY ([ClientId]) REFERENCES [pat].[ClientInfo] ([ClientId]) ON DELETE CASCADE
+);
+
+
+
+
+
+
+
+
+GO
+CREATE NONCLUSTERED INDEX [IX_OtherSocialHistory_ClientId]
+    ON [pat].[OtherSocialHistory]([ClientId] ASC);
+

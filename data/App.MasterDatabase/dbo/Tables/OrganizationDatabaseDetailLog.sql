@@ -1,0 +1,25 @@
+﻿CREATE TABLE [dbo].[OrganizationDatabaseDetailLog] (
+    [LogId]                 BIGINT           IDENTITY (1, 1) NOT NULL,
+    [DatabaseDetailId]      INT              NOT NULL,
+    [ServerName]            NVARCHAR (100)   NOT NULL,
+    [DatabaseName]          NVARCHAR (100)   NOT NULL,
+    [UserName]              NVARCHAR (500)   NOT NULL,
+    [Password]              NVARCHAR (500)   NOT NULL,
+    [ConnectionString]      NVARCHAR (MAX)   NOT NULL,
+    [IsCentralised]         BIT              NOT NULL,
+    [CreatedBy]             INT              NOT NULL,
+    [CreatedOn]             DATETIME2 (7)    NOT NULL,
+    [CreatedIpAddress]      NVARCHAR (MAX)   NULL,
+    [LastModifiedBy]        INT              NULL,
+    [LastModifiedOn]        DATETIME2 (7)    NULL,
+    [LastModifiedIpAddress] NVARCHAR (MAX)   NULL,
+    [IsActive]              BIT              NOT NULL,
+    [IsDeleted]             BIT              NOT NULL,
+    [DeletedBy]             INT              NULL,
+    [DeletedOn]             DATETIME2 (7)    NULL,
+    [DeletedIpAddress]      NVARCHAR (MAX)   NULL,
+    [Guid]                  UNIQUEIDENTIFIER NOT NULL,
+    [VersionId]             INT              NULL,
+    PRIMARY KEY CLUSTERED ([LogId] ASC)
+);
+

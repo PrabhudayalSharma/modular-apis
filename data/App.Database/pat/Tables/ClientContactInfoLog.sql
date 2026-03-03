@@ -1,0 +1,28 @@
+﻿CREATE TABLE [pat].[ClientContactInfoLog] (
+    [LogId]                  BIGINT         IDENTITY (1, 1) NOT NULL,
+    [ClientContactInfoId]    INT            NOT NULL,
+    [ClientId]               INT            NOT NULL,
+    [ContactTypeId]          INT            NULL,
+    [Phone]                  NVARCHAR (MAX) NOT NULL,
+    [PreferenceId]           INT            NULL,
+    [PrimaryEmail]           NVARCHAR (MAX) NOT NULL,
+    [SecondaryEmail]         NVARCHAR (MAX) NOT NULL,
+    [AppointmentRemindersId] NVARCHAR (MAX) NULL,
+    [CreatedBy]              INT            NOT NULL,
+    [CreatedOn]              DATETIME2 (7)  NOT NULL,
+    [CreatedIpAddress]       NVARCHAR (MAX) NULL,
+    [LastModifiedBy]         INT            NULL,
+    [LastModifiedOn]         DATETIME2 (7)  NULL,
+    [LastModifiedIpAddress]  NVARCHAR (MAX) NULL,
+    [IsActive]               BIT            NOT NULL,
+    [IsDeleted]              BIT            NOT NULL,
+    [DeletedBy]              INT            NULL,
+    [DeletedOn]              DATETIME2 (7)  NULL,
+    [DeletedIpAddress]       NVARCHAR (MAX) NULL,
+    [SecondaryPhone]         NVARCHAR (MAX) NOT NULL,
+    [SecondaryContactTypeId] INT            NULL,
+    [VersionId]              INT            NULL,
+    [Guid]                   NVARCHAR (100) NULL,
+    PRIMARY KEY CLUSTERED ([LogId] ASC)
+);
+
